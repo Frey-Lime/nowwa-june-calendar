@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>NOWWA Coffee · 2026年6月营销日历</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #1A100C;
+      --bg-card: #1F1410;
+      --surface: rgba(33, 20, 14, 0.92);
+      --surface-hover: rgba(243, 112, 33, 0.08);
+      --line: rgba(243, 112, 33, 0.12);
+      --line-strong: rgba(243, 112, 33, 0.30);
+      --text: #F5F0E8;
+      --text-dim: #A09888;
+      --text-faint: #6B6358;
+      --orange: #F37021;
+      --orange-bright: #FF9763;
+      --gold: #D4A843;
+      --gold-bright: #F0C860;
+      --cream: #F5E6D3;
+      /* category colors */
+      --c-new: #F37021;
+      --c-ip: #8B5CF6;
+      --c-delivery: #3B82F6;
+      --c-group: #10B981;
+      --c-member: #F59E0B;
+      --c-store: #EC4899;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(145deg, #1F1410, #1A100C 60%, #120A06);
+      padding: 32px 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-logo {
+      width: 32px; height: 32px;
+      border: 2px solid var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .header-title h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .header-title p {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .header-badge {
+      background: var(--orange);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== LEGEND ===== */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 480px;
+      margin: 14px auto 0;
+      padding: 0 4px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: var(--text-dim);
+      background: rgba(255,255,255,0.04);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .legend-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      max-width: 480px;
+      margin: 16px auto 0;
+      padding: 0 4px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      color: var(--text);
+      background: rgba(243,112,33,0.10);
+      border-color: var(--orange);
+    }
+
+    /* ===== CALENDAR VIEW ===== */
+    .calendar-view { display: block; }
+    .calendar-view.hidden { display: none; }
+
+    .calendar {
+      max-width: 480px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-bottom: 6px;
+    }
+
+    .calendar-weekdays span {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-faint);
+      padding: 6px 0;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+      position: relative;
+      min-height: 48px;
+    }
+
+    .cal-day.other-month {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .cal-day.today {
+      border-color: var(--orange);
+      background: rgba(243,112,33,0.06);
+    }
+
+    .cal-day .day-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .cal-day.today .day-num {
+      color: var(--orange);
+    }
+
+    .cal-day .day-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      justify-content: center;
+    }
+
+    .cal-day .day-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    .cal-day .event-count {
+      font-size: 8px;
+      color: var(--text-faint);
+      margin-top: 1px;
+    }
+
+    .cal-day.has-events {
+      cursor: pointer;
+    }
+
+    .cal-day.has-events:active {
+      background: rgba(243,112,33,0.10);
+    }
+
+    /* ===== LIST VIEW ===== */
+    .list-view { display: none; }
+    .list-view.active { display: block; }
+
+    .list-container {
+      max-width: 480px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .week-section {
+      margin-bottom: 20px;
+    }
+
+    .week-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .week-header .week-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .week-header .week-date {
+      font-size: 11px;
+      color: var(--text-faint);
+    }
+
+    .week-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line-strong), transparent);
+    }
+
+    .event-card {
+      background: linear-gradient(135deg, rgba(33,20,14,0.85), rgba(26,16,12,0.85));
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+    }
+
+    .event-card.cat-new::before { background: var(--c-new); }
+    .event-card.cat-ip::before { background: var(--c-ip); }
+    .event-card.cat-delivery::before { background: var(--c-delivery); }
+    .event-card.cat-group::before { background: var(--c-group); }
+    .event-card.cat-member::before { background: var(--c-member); }
+    .event-card.cat-store::before { background: var(--c-store); }
+
+    .event-card .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .event-card .event-date-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--orange);
+      white-space: nowrap;
+    }
+
+    .event-card .event-cat {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .event-card .event-cat.c-new { background: rgba(243,112,33,0.15); color: var(--orange); }
+    .event-card .event-cat.c-ip { background: rgba(139,92,246,0.15); color: #A78BFA; }
+    .event-card .event-cat.c-delivery { background: rgba(59,130,246,0.15); color: #93C5FD; }
+    .event-card .event-cat.c-group { background: rgba(16,185,129,0.15); color: #6EE7B7; }
+    .event-card .event-cat.c-member { background: rgba(245,158,11,0.15); color: #FCD34D; }
+    .event-card .event-cat.c-store { background: rgba(236,72,153,0.15); color: #F9A8D4; }
+
+    .event-card .event-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 3px;
+    }
+
+    .event-card .event-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .event-card .event-desc strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .event-card .event-owner {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--text-faint);
+      background: rgba(255,255,255,0.03);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ===== ONGOING SECTION ===== */
+    .ongoing-section {
+      max-width: 480px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .ongoing-section .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .ongoing-section .section-title svg {
+      flex-shrink: 0;
+    }
+
+    .ongoing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .ongoing-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .ongoing-item .og-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ongoing-item .og-detail {
+      font-size: 10px;
+      color: var(--text-faint);
+    }
+
+    .ongoing-item .og-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-top: 4px;
+    }
+
+    /* ===== SELECTED DATE POPUP ===== */
+    .date-popup {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, #1F1410, #1A100C);
+      border-top: 1px solid var(--line-strong);
+      border-radius: 16px 16px 0 0;
+      padding: 20px;
+      z-index: 60;
+      max-height: 55vh;
+      overflow-y: auto;
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.5);
+    }
+
+    .date-popup.open {
+      display: block;
+      animation: slideUp 300ms ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .date-popup .popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .date-popup .popup-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .date-popup .popup-close {
+      width: 28px; height: 28px;
+      border: none;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      color: var(--text-dim);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 55;
+    }
+
+    .overlay.open { display: block; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 600px) {
+      .calendar, .list-container, .ongoing-section,
+      .header-top, .legend, .tab-bar {
+        max-width: 600px;
+      }
+      .cal-day { min-height: 56px; }
+    }
+
+    @media (max-width: 380px) {
+      .event-card { padding: 10px 12px; }
+      .event-card .event-title { font-size: 13px; }
+      .cal-day { min-height: 40px; padding: 3px; }
+      .cal-day .day-num { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="header-logo">N</div>
+        <div class="header-title">
+          <h1>NOWWA 6月营销日历</h1>
+          <p>2026年 · 渠道活动总览</p>
+        </div>
+      </div>
+      <span class="header-badge">更新 6.8</span>
+    </div>
+
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot" style="background:var(--c-new)"></span>新品</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--c-ip)"></span>IP联名</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--c-delivery)"></span>外卖</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--c-group)"></span>团购</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--c-member)"></span>会员</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--c-store)"></span>到店</span>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab active" data-tab="calendar">📅 日历</div>
+      <div class="tab" data-tab="list">📋 列表</div>
+    </div>
+  </header>
+
+  <!-- ===== CALENDAR VIEW ===== -->
+  <div class="calendar-view" id="calendarView">
+    <div class="calendar">
+      <div class="calendar-weekdays">
+        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== LIST VIEW ===== -->
+  <div class="list-view" id="listView">
+    <div class="list-container" id="listContainer"></div>
+
+    <div class="ongoing-section">
+      <div class="section-title">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        长期进行项目
+      </div>
+      <div class="ongoing-grid">
+        <div class="ongoing-item">
+          <div class="og-title">完美门店项目</div>
+          <div class="og-detail">长期 · 每月提报 · 6月报名已截止</div>
+          <span class="og-tag" style="background:rgba(236,72,153,0.12);color:#F9A8D4">到店</span>
+        </div>
+        <div class="ongoing-item">
+          <div class="og-title">2.0探店报名</div>
+          <div class="og-detail">重点15城 · 300个达人探店</div>
+          <span class="og-tag" style="background:rgba(16,185,129,0.12);color:#6EE7B7">团购</span>
+        </div>
+        <div class="ongoing-item">
+          <div class="og-title">京东 · 抽奖会场</div>
+          <div class="og-detail">下单分享获抽奖机会</div>
+          <span class="og-tag" style="background:rgba(59,130,246,0.12);color:#93C5FD">外卖</span>
+        </div>
+        <div class="ongoing-item">
+          <div class="og-title">闪购 · 抽奖会场</div>
+          <div class="og-detail">世界杯期间长期保持</div>
+          <span class="og-tag" style="background:rgba(59,130,246,0.12);color:#93C5FD">外卖</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY + POPUP ===== -->
+  <div class="overlay" id="overlay"></div>
+  <div class="date-popup" id="datePopup">
+    <div class="popup-header">
+      <h3 id="popupDate"></h3>
+      <button class="popup-close" id="popupClose">&times;</button>
+    </div>
+    <div id="popupEvents"></div>
+  </div>
+
+  <script>
+    const events = [
+      // June 1-7
+      { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], title: '企微日常栏目+营销活动', cat: '会员', short: '月度推送+档期活动', owner: '赵晖(RICO)', catKey: 'member' },
+      { dates: [5], title: '抖音渠道商品更名', cat: '团购', short: '统一删除（控糖版）（减脂版）后缀', owner: '鲍云玲', catKey: 'group' },
+
+      // June 11 - big launch day
+      { dates: [11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], title: '能量美式&无醇啤咖上市', cat: '新品', short: '两款新品全平台上市 · 季节品售完即止', owner: '吴成儒(Liz姐姐)', catKey: 'new' },
+      { dates: [11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], title: '世界杯节点营销', cat: 'IP', short: '线上抽奖 · 吨吨桶世界杯专属设计', owner: '吴成儒(Liz姐姐)', catKey: 'ip' },
+      { dates: [11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], title: '趣多多联合营销', cat: 'IP', short: '趣看球单桶套餐 · 双杯套餐', owner: '吴成儒(Liz姐姐)', catKey: 'ip' },
+      { dates: [11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], title: '世界杯档期会员活动', cat: '会员', short: '9.9元吨桶券 · 标杯券 · 晚市券', owner: '秦晓萱(小萱)', catKey: 'member' },
+      { dates: [11], title: '抖音头部直播 @肉肉的肉', cat: '团购', short: '世界杯专场直播', owner: '余婵(Dora)', catKey: 'group' },
+      { dates: [11,12,13,14,15,16,17,18,19], title: '外卖 · 世界杯节点营销', cat: '外卖', short: '世界杯专属会场+营销资源位', owner: '吴明慧(伍六七)等', catKey: 'delivery' },
+      { dates: [11,12,13,14,15,16,17], title: '美团 · 世界杯抽奖会场', cat: '外卖', short: '下单获取抽奖机会 · 周边+优惠券', owner: '胡亦清(Iris)', catKey: 'delivery' },
+      { dates: [11,12,13], title: '美团 · 上海大咖会场', cat: '外卖', short: '专属会场抽奖送周边', owner: '胡亦清(Iris)', catKey: 'delivery' },
+      { dates: [11,12,13], title: '美团 · 企业版世界杯宣传', cat: '外卖', short: '首页卡片宣传新品+logo露出', owner: '胡亦清(Iris)', catKey: 'delivery' },
+
+      // June 12+
+      { dates: [12,13,14,15,16,17,18,19,20,21,22], title: '美团 · 舒适达四城联合', cat: '外卖', short: '下单赠送舒适达小样', owner: '胡亦清(Iris)', catKey: 'delivery' },
+      { dates: [12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], title: '星火计划阶段二', cat: '到店', short: '2100家门店参与', owner: '项疆南', catKey: 'store' },
+
+      // June 13
+      { dates: [13], title: '抖音头部直播 @小猪同学', cat: '团购', short: '世界杯专场直播', owner: '余婵(Dora)', catKey: 'group' },
+      { dates: [13,14], title: '闪购 · 新品栏目', cat: '外卖', short: '新品专属坑位展示', owner: '胡文浩(胡歌)', catKey: 'delivery' },
+      { dates: [13,14], title: '闪购 · 品牌冠名（世界杯）', cat: '外卖', short: '品牌上新独立会场', owner: '胡文浩(胡歌)', catKey: 'delivery' },
+      { dates: [13,14], title: '闪购 · 土地资源', cat: '外卖', short: '口令词·搜索推荐词·红包彩蛋', owner: '胡文浩(胡歌)', catKey: 'delivery' },
+
+      // June 20
+      { dates: [20], title: '抖音头部直播 @潮视生活圈', cat: '团购', short: '潮视生活圈专场', owner: '余婵(Dora)', catKey: 'group' },
+
+      // June 26-30
+      { dates: [26,27,28,29,30], title: '斩神联名上线', cat: 'IP', short: 'S级周边档期 · 全平台上线', owner: '方超(Aiden)', catKey: 'ip' },
+      { dates: [26,27], title: '闪购 · 品牌冠名（斩神）', cat: '外卖', short: '品牌上新独立会场', owner: '胡文浩(胡歌)', catKey: 'delivery' },
+      { dates: [26,27], title: '闪购 · 土地资源', cat: '外卖', short: '口令词·搜索推荐词·红包彩蛋', owner: '胡文浩(胡歌)', catKey: 'delivery' },
+      { dates: [27,28,29,30], title: '闪购 · 市场年框S级资源包', cat: '外卖', short: '开机屏·BANNER·市场传播', owner: '胡文浩(胡歌)', catKey: 'delivery' },
+    ];
+
+    const CAT_COLORS = {
+      '新品': '#F37021', 'IP': '#8B5CF6', '外卖': '#3B82F6',
+      '团购': '#10B981', '会员': '#F59E0B', '到店': '#EC4899'
+    };
+
+    const CAT_CLASS = {
+      '新品': 'c-new', 'IP': 'c-ip', '外卖': 'c-delivery',
+      '团购': 'c-group', '会员': 'c-member', '到店': 'c-store'
+    };
+
+    const CAT_CARD_CLASS = {
+      '新品': 'cat-new', 'IP': 'cat-ip', '外卖': 'cat-delivery',
+      '团购': 'cat-group', '会员': 'cat-member', '到店': 'cat-store'
+    };
+
+    // ===== BUILD CALENDAR =====
+    function buildCalendar() {
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      // June 2026: 6/1 is Monday. Let's check: June 2026 - 1 = Monday
+      // 2026-06-01: Let me calculate. Jan 1 2026 is Thursday.
+      // Actually June 1 2026 is a Monday.
+      const firstDay = 1; // Monday = 1
+      const daysInMonth = 30;
+
+      // Fill leading days from May
+      for (let i = 0; i < firstDay; i++) {
+        const d = document.createElement('div');
+        d.className = 'cal-day other-month';
+        grid.appendChild(d);
+      }
+
+      // Build events lookup
+      const eventsByDate = {};
+      events.forEach(e => {
+        e.dates.forEach(d => {
+          if (!eventsByDate[d]) eventsByDate[d] = [];
+          eventsByDate[d].push(e);
+        });
+      });
+
+      // Calendar days
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = document.createElement('div');
+        const dayEvents = eventsByDate[day] || [];
+        d.className = 'cal-day' + (dayEvents.length > 0 ? ' has-events' : '');
+
+        // Show event dots (max 5)
+        let dots = '';
+        const uniqueCats = [...new Set(dayEvents.map(e => e.cat))];
+        uniqueCats.slice(0, 5).forEach(cat => {
+          dots += `<span class="day-dot" style="background:${CAT_COLORS[cat]}"></span>`;
+        });
+
+        d.innerHTML = `
+          <span class="day-num">${day}</span>
+          <div class="day-dots">${dots}</div>
+          ${dayEvents.length > 0 ? `<span class="event-count">${dayEvents.length}个活动</span>` : ''}
+        `;
+
+        if (dayEvents.length > 0) {
+          d.addEventListener('click', () => showDatePopup(day, dayEvents));
+        }
+
+        grid.appendChild(d);
+      }
+    }
+
+    // ===== BUILD LIST =====
+    function buildList() {
+      const container = document.getElementById('listContainer');
+      container.innerHTML = '';
+
+      const weeks = [
+        { label: '第一周', dates: '6/1 — 6/7', days: [1,2,3,4,5,6,7] },
+        { label: '第二周 · 世界杯开赛', dates: '6/8 — 6/14', days: [8,9,10,11,12,13,14] },
+        { label: '第三周', dates: '6/15 — 6/21', days: [15,16,17,18,19,20,21] },
+        { label: '第四周 · 斩神上线', dates: '6/22 — 6/28', days: [22,23,24,25,26,27,28] },
+        { label: '第五周', dates: '6/29 — 6/30', days: [29,30] },
+      ];
+
+      weeks.forEach(week => {
+        const section = document.createElement('div');
+        section.className = 'week-section';
+
+        let sectionHtml = `
+          <div class="week-header">
+            <span class="week-label">${week.label}</span>
+            <span class="week-date">${week.dates}</span>
+            <span class="week-line"></span>
+          </div>
+        `;
+
+        // Collect unique events for this week
+        const seen = new Set();
+        week.days.forEach(day => {
+          events.forEach(e => {
+            if (e.dates.includes(day)) {
+              const key = e.title + '|' + e.cat;
+              if (!seen.has(key)) {
+                seen.add(key);
+                const dateStr = e.dates.length === 1
+                  ? `6/${e.dates[0]}`
+                  : (e.dates.length > 15
+                    ? '6月全月'
+                    : `6/${e.dates[0]} — 6/${e.dates[e.dates.length-1]}`);
+                const isHighlight = e.cat === '新品' || e.cat === 'IP';
+
+                sectionHtml += `
+                  <div class="event-card ${CAT_CARD_CLASS[e.cat]}">
+                    <div class="event-meta">
+                      <span class="event-date-badge">${dateStr}</span>
+                      <span class="event-cat ${CAT_CLASS[e.cat]}">${e.cat}</span>
+                      ${isHighlight ? '<span style="font-size:9px;color:var(--gold);font-weight:600">★</span>' : ''}
+                    </div>
+                    <div class="event-title">${e.title}</div>
+                    <div class="event-desc">${e.short}</div>
+                    ${e.owner ? `<div class="event-owner">👤 ${e.owner}</div>` : ''}
+                  </div>
+                `;
+              }
+            }
+          });
+        });
+
+        section.innerHTML = sectionHtml;
+        container.appendChild(section);
+      });
+    }
+
+    // ===== DATE POPUP =====
+    function showDatePopup(day, dayEvents) {
+      document.getElementById('popupDate').textContent = `6月${day}日 · 星期${['日','一','二','三','四','五','六'][new Date(2026,5,day).getDay()]}`;
+
+      let html = '';
+      dayEvents.forEach(e => {
+        html += `
+          <div class="event-card ${CAT_CARD_CLASS[e.cat]}">
+            <div class="event-meta">
+              <span class="event-cat ${CAT_CLASS[e.cat]}">${e.cat}</span>
+            </div>
+            <div class="event-title">${e.title}</div>
+            <div class="event-desc">${e.short}</div>
+            ${e.owner ? `<div class="event-owner">👤 ${e.owner}</div>` : ''}
+          </div>
+        `;
+      });
+
+      document.getElementById('popupEvents').innerHTML = html;
+      document.getElementById('datePopup').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function hidePopup() {
+      document.getElementById('datePopup').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    // ===== TAB SWITCHING =====
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const view = tab.dataset.tab;
+        document.getElementById('calendarView').classList.toggle('hidden', view !== 'calendar');
+        document.getElementById('listView').classList.toggle('active', view === 'list');
+      });
+    });
+
+    // ===== EVENTS =====
+    document.getElementById('popupClose').addEventListener('click', hidePopup);
+    document.getElementById('overlay').addEventListener('click', hidePopup);
+
+    // ===== INIT =====
+    buildCalendar();
+    buildList();
+
+    // Default to list view on mobile for better usability
+    if (window.innerWidth < 480) {
+      // Show list by default on phones
+    }
+  </script>
+</body>
+</html>
